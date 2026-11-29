@@ -67,7 +67,7 @@ theorem step_c (s t : Dyn) (h : step s = some t) :
   obtain ⟨a, b, c⟩ := s
   dsimp only [step] at h
   split_ifs at h <;> (simp only [Option.some.injEq] at h) <;> subst h <;>
-    (try norm_num) <;> omega
+    norm_num <;> omega
 
 /-- After any step from a state with `c ≥ 1`, `b' ≡ c + 1 (mod 2)`. -/
 theorem step_b_parity (s t : Dyn) (hc : 1 ≤ s.c) (h : step s = some t) :
@@ -76,7 +76,7 @@ theorem step_b_parity (s t : Dyn) (hc : 1 ≤ s.c) (h : step s = some t) :
   simp only at hc
   dsimp only [step] at h
   split_ifs at h <;> (simp only [Option.some.injEq] at h) <;> subst h <;>
-    (try norm_num) <;> omega
+    norm_num <;> omega
 
 /-- **Two steps flip the parity of `b`**, from any state. -/
 theorem step_step_parity (s t u : Dyn) (h₁ : step s = some t) (h₂ : step t = some u) :
@@ -256,6 +256,7 @@ theorem step_shift (s t : Dyn) (A m : ℕ) (hc : 1 ≤ s.c) (h : step s = some t
     (try simp only [Dyn.mk.injEq]) <;>
     first | omega | (refine ⟨?_, ?_, ?_⟩ <;> first | trivial | omega)
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 /-- The concrete block check at residue `2i + 1`, base `a = 2`. -/
 def blockOk (i : ℕ) : Bool :=
   (step4 ⟨2, 2 * i + 1, 2⟩).map (fun t => ((t.a : ℤ), t.b, t.c)) ==
@@ -325,6 +326,7 @@ def legionTable : List (ℤ × ℕ) :=
     (0, 214), (1, 217), (1, 220), (-1, 224), (2, 226), (2, 229), (0, 233),
     (-2, 237), (1, 239), (1, 242), (2, 245), (2, 248), (0, 252), (1, 255)]
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 /-- The concrete check of `legionTable` at residue `r`, base `a = 2`. -/
 def legionOk (r : ℕ) : Bool :=
   (step4 ⟨2, 4 * r + 1, 2⟩).map (fun t => ((t.a : ℤ), t.b, t.c)) ==

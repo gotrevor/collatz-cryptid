@@ -54,17 +54,19 @@ namespace Collatz.BMO.Problem3
 /-! ## A minimal 2-adic valuation API -/
 
 private lemma val2_odd {x : ℕ} (hx : x % 2 = 1) : padicValNat 2 x = 0 :=
-  padicValNat.eq_zero_of_not_dvd (by omega)
+  by rw [Nat.padicValNat_def]; exact multiplicity_eq_zero_of_not_dvd (by omega)
 
 private lemma val2_two_mul {x : ℕ} (hx : x ≠ 0) :
     padicValNat 2 (2 * x) = padicValNat 2 x + 1 := by
-  rw [padicValNat.mul (by norm_num) hx, padicValNat.self (by norm_num)]
+  rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) hx,
+    Nat.multiplicity_self (by norm_num)]
   omega
 
 private lemma val2_pow_mul_odd {s z : ℕ} (hz : z % 2 = 1) :
     padicValNat 2 (2 ^ s * z) = s := by
   have hz0 : z ≠ 0 := by omega
-  rw [padicValNat.mul (by positivity) hz0, padicValNat.prime_pow, val2_odd hz, add_zero]
+  rw [Nat.padicValNat_def, Nat.multiplicity_mul (by positivity) hz0, Nat.multiplicity_prime_pow,
+    ← Nat.padicValNat_def, val2_odd hz, add_zero]
 
 private lemma four_le_two_pow (v : ℕ) : 4 ≤ 2 ^ (v + 2) := by
   calc (4 : ℕ) = 2 ^ 2 := by norm_num
@@ -370,7 +372,7 @@ example (a : ℕ → ℕ) (a_ini : a 0 = 2)
     (a_rec : ∀ n, a (n + 1) = a n + 2 ^ (padicValNat 2 (a n) + 2) - 1) :
     a 1 = 9 ∧ a 2 = 12 ∧ a 3 = 27 ∧ a 4 = 30 ∧ a 5 = 37 := by
   have h0 := a_rec 0
-  rw [a_ini, padicValNat.self (by norm_num)] at h0
+  rw [a_ini, Nat.padicValNat_def, Nat.multiplicity_self (by norm_num)] at h0
   norm_num at h0
   have h1 := a_rec 1
   rw [h0, val2_odd (by norm_num)] at h1

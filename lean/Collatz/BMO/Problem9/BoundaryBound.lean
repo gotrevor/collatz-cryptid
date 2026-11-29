@@ -37,7 +37,7 @@ theorem small_separated (k : ℕ) (x : Pair) (L : ℕ) (hx : Sane k x) (hL : 1 �
   have hpos : 0 < h x := by simp only [h]; omega
   have hbodd : Odd x.b := by
     have hdk : x.d < k := by omega
-    simp only [even_head, head_constant, if_pos hdk, beq_eq_false_iff_ne] at he
+    simp only [even_head, head_constant, ite_eq_left hdk, beq_eq_false_iff_ne] at he
     exact Int.odd_iff.2 (by omega)
   obtain ⟨s, m, hm, hfac⟩ := Nat.exists_eq_two_pow_mul_odd (n := (h x).toNat) (by omega)
   have hfac' : h x = 2^s*(m:ℤ) := by

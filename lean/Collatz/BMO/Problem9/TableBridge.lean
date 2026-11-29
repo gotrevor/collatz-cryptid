@@ -64,6 +64,7 @@ theorem lookup_call (k : ℕ) (q : ℤ) (x : Pair) (s : ℕ) (r : ℤ) (y : Pair
       2*(left k q x + right k q x + (y.b + y.c + 2)) - left k q (next x s r y) + 3 by linarith]
   linear_combination -HL
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 theorem head_value (k : ℕ) (q : ℤ) (x : Pair) (hx : Sane k x) (hq : Odd q) :
     even_head k x = (left k q x % 2 == 0) := by
   obtain ⟨a, ha⟩ := head_parity k q x hx hq

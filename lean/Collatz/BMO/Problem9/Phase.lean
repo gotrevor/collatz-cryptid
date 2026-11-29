@@ -27,7 +27,7 @@ theorem copies_head (s : ℕ) (r gap : ℤ) (x : Pair) (K : ℕ) (y : Pair) (hx 
   obtain ⟨hb, -, hd⟩ := hc
   have hlt : y.d < K := by have := hx.1; omega
   rw [TableBridge.head_value s r x hx hr]
-  simp only [even_head, head_constant, if_pos hlt, hb]
+  simp only [even_head, head_constant, ite_eq_left hlt, hb]
 
 theorem copies_separated (s : ℕ) (r gap : ℤ) (x : Pair) (K : ℕ) (y : Pair) (t : ℕ) (u : ℤ)
     (hx : Sane s x) (hr : 1 ≤ r) (ho : Odd r) (hg : 1 ≤ gap) (hc : copies s r gap x K y)
@@ -128,9 +128,10 @@ theorem span_zero (K : ℕ) (f : Entry) (D : ℤ) (hf : Built K f)
   obtain rfl : i = 0 := by omega
   exact ⟨f, hf, hd⟩
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 theorem initial_head (l : ℕ) (B : ℤ) (hl : 1 ≤ l) :
     even_head (l+1) ⟨1, 1, B, 0⟩ = (B % 2 == 0) := by
-  simp only [even_head, head_constant, if_pos (show 1 < l+1 by omega)]
+  simp only [even_head, head_constant, ite_eq_left (show 1 < l+1 by omega)]
 
 theorem initial_separated (l : ℕ) (B : ℤ) (s : ℕ) (r : ℤ) (hs : 1 ≤ s ∧ s < l)
     (hB : B + 3 = 2^s*r) (hr : Odd r) : Separated (l+1) ⟨1, 1, B, 0⟩ s r :=

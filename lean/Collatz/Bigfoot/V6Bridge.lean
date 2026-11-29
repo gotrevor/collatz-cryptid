@@ -178,7 +178,7 @@ theorem seg0 (A p c : ℕ) : SegOK ⟨A, 6 * p + 6, c⟩ (2 * p + 3) := by
     refine AllRun.step' (SegFire.of_a (by simp)) h2 ?_
     exact AllRun.step' (SegFire.of_a (by simp only; omega)) h3 (AllRun.zero _ _)
   · simp only [Dyn.step]
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
     congr 2; omega
   · rw [hφ, run_add, hc1, Option.bind_some, run_three h1 h2 h3]
     simp only [phi]; v6eq
@@ -196,8 +196,8 @@ theorem seg1 (A q c : ℕ) : SegOK ⟨A, 6 * q + 1, c⟩ (2 * q + 2) := by
     refine AllRun.step' (SegFire.of_a (by simp)) h1 ?_
     exact AllRun.step' (SegFire.of_P2 rfl) h2 (AllRun.zero _ _)
   · simp only [Dyn.step]
-    rw [if_neg (by omega), if_pos (by omega)]
-    congr 2 <;> omega
+    rw [ite_eq_right (by omega), ite_eq_left (by omega)]
+    congr 2; omega
   · rw [hφ, run_add, hc1, Option.bind_some, run_two h1 h2]
     simp only [phi]; v6eq
 
@@ -216,7 +216,8 @@ theorem seg2 (A q c : ℕ) : SegOK ⟨A, 6 * q + 2, c⟩ (2 * q + 2) := by
     exact AllRun.step' (SegFire.of_a (by simp only; omega)) h2 (AllRun.zero _ _)
   · have ha' : 1 ≤ A := ha (Or.inl (show (6 * q + 2) % 6 = 2 by omega))
     simp only [Dyn.step]
-    rw [if_neg (by omega), if_neg (by omega), if_pos (by omega), if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega),
+      ite_eq_right (by omega)]
     congr 2; omega
   · rw [hφ, run_add, hc1, Option.bind_some, run_two h1 h2]
     simp only [phi]; v6eq
@@ -238,7 +239,8 @@ theorem seg3 (A q c : ℕ) : SegOK ⟨A, 6 * q + 3, c⟩ (2 * q + 3) := by
     refine AllRun.step' (SegFire.of_P2 rfl) h2 ?_
     exact AllRun.step' (SegFire.of_a (by simp only; omega)) h3 (AllRun.zero _ _)
   · simp only [Dyn.step]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_left (by omega)]
     congr 2; omega
   · rw [hφ, run_add, hc1, Option.bind_some, run_three h1 h2 h3]
     simp only [phi]; v6eq
@@ -257,8 +259,9 @@ theorem seg4 (A q c : ℕ) : SegOK ⟨A, 6 * q + 4, c⟩ (2 * q + 2) := by
     refine AllRun.step' (SegFire.of_a (by simp)) h1 ?_
     exact AllRun.step' (SegFire.of_a (by simp only; omega)) h2 (AllRun.zero _ _)
   · simp only [Dyn.step]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-      if_pos (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_left (by omega)]
     congr 2; omega
   · rw [hφ, run_add, hc1, Option.bind_some, run_two h1 h2]
     simp only [phi]; v6eq
@@ -279,8 +282,9 @@ theorem seg5 (A q c : ℕ) : SegOK ⟨A, 6 * q + 5, c⟩ (2 * q + 3) := by
     refine AllRun.step' (SegFire.of_a (by simp)) h2 ?_
     exact AllRun.step' (SegFire.of_P2 rfl) h3 (AllRun.zero _ _)
   · simp only [Dyn.step]
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega),
-      if_neg (by omega)]
+    rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),
+      ite_eq_right (by omega),
+      ite_eq_right (by omega)]
     congr 2; omega
   · have ha' : 1 ≤ A := ha (Or.inr (show (6 * q + 5) % 6 = 5 by omega))
     rw [hφ, run_add, hc1, Option.bind_some, run_three h1 h2 h3]

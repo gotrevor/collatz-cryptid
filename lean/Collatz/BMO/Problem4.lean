@@ -85,16 +85,16 @@ theorem closed_form (a_ini : a 0 = 2)
     have h4 : n % 4 = 0 ∨ n % 4 = 1 ∨ n % 4 = 2 ∨ n % 4 = 3 := by omega
     rcases h4 with h | h | h | h
     · have hinv := ih0 h
-      rw [if_neg (by omega)] at hrec
+      rw [ite_eq_right (by omega)] at hrec
       refine ⟨by omega, by omega, by omega, by omega⟩
     · have hinv := ih1 h
-      rw [if_pos (by omega)] at hrec
+      rw [ite_eq_left (by omega)] at hrec
       refine ⟨by omega, by omega, by omega, by omega⟩
     · have hinv := ih2 h
-      rw [if_pos (by omega)] at hrec
+      rw [ite_eq_left (by omega)] at hrec
       refine ⟨by omega, by omega, by omega, by omega⟩
     · have hinv := ih3 h
-      rw [if_pos (by omega)] at hrec
+      rw [ite_eq_left (by omega)] at hrec
       refine ⟨by omega, by omega, by omega, by omega⟩
 
 /-! ## The headline

@@ -256,7 +256,7 @@ theorem chop_preserves_wf (n : ℕ) (t : List ℕ) (ht : WF t) : WF (chop n t) :
           omega
       rw [chop]
       simp only [List.getLast?_append, List.getLast?_singleton, Option.some_or, List.dropLast_concat,
-        if_neg hk]
+        ite_eq_right hk]
       constructor
       · have h := ht.1
         rw [List.head?_append_of_ne_nil _ hsne] at h

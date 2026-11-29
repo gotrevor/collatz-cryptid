@@ -77,14 +77,14 @@ theorem step_toSide (M : Machine) (c : Cfg) :
         funext n; dsimp only; push_cast
         have hne : c.pos - 1 - ((n : ℤ) + 1) ≠ c.pos := by omega
         have heq : c.pos - 1 - ((n : ℤ) + 1) = c.pos - (((n : ℤ) + 1) + 1) := by ring
-        rw [if_neg hne]; exact (congrArg c.tape heq).symm
+        rw [ite_eq_right hne]; exact (congrArg c.tape heq).symm
       · -- headSym
         dsimp only
         have hne : c.pos - 1 ≠ c.pos := by omega
         push_cast
         -- `push_cast` rewrites the ite's proposition but leaves the stale Decidable
         -- instance, so `rw [if_neg hne]` can't match; term-mode unification can.
-        exact (if_neg hne).symm
+        exact (ite_eq_right hne).symm
       · -- right
         funext n; dsimp only
         cases n with
@@ -95,7 +95,7 @@ theorem step_toSide (M : Machine) (c : Cfg) :
           push_cast
           have heq : c.pos - 1 + (((k : ℤ) + 1) + 1) = c.pos + ((k : ℤ) + 1) := by ring
           have hne : c.pos + ((k : ℤ) + 1) ≠ c.pos := by omega
-          rw [heq, if_neg hne]
+          rw [heq, ite_eq_right hne]
     | R =>
       simp only [hd, shift]
       refine Cfg2.ext rfl ?_ ?_ ?_
@@ -109,17 +109,17 @@ theorem step_toSide (M : Machine) (c : Cfg) :
           push_cast
           have heq : c.pos + 1 - (((k : ℤ) + 1) + 1) = c.pos - ((k : ℤ) + 1) := by ring
           have hne : c.pos - ((k : ℤ) + 1) ≠ c.pos := by omega
-          rw [heq, if_neg hne]
+          rw [heq, ite_eq_right hne]
       · -- headSym
         dsimp only
         have hne : c.pos + 1 ≠ c.pos := by omega
         push_cast
-        exact (if_neg hne).symm
+        exact (ite_eq_right hne).symm
       · -- right
         funext n; dsimp only; push_cast
         have hne : c.pos + 1 + ((n : ℤ) + 1) ≠ c.pos := by omega
         have heq : c.pos + (((n : ℤ) + 1) + 1) = c.pos + 1 + ((n : ℤ) + 1) := by ring
-        rw [if_neg hne, heq]
+        rw [ite_eq_right hne, heq]
 
 /-- The blank `BB.Cfg` corresponds to the blank `Cfg2`. -/
 @[simp] theorem Cfg.toSide_blank : Cfg.toSide Cfg.blank = Cfg2.blank := by

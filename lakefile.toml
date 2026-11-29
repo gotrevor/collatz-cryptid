@@ -6,6 +6,7 @@ keywords = ["math"]
 # fleet tooling's git-root == lake-dir assumption holds; srcDir keeps the modules buried.
 srcDir = "lean"
 defaultTargets = ["Collatz"]
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
@@ -16,7 +17,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.33.1"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Collatz"

@@ -120,7 +120,7 @@ theorem exists_forestLevelsAt (t : List ℕ) (d : ℕ)
     (hchain : t.IsChain fun a b => 1 ≤ b ∧ b ≤ a + 1) :
     ∃ cs, forestLevelsAt cs d = t := by
   induction hlen : t.length using Nat.strong_induction_on generalizing t d with
-  | h len ih =>
+  | ind len ih =>
     cases t with
     | nil => exact ⟨[], by simp⟩
     | cons x s =>
@@ -457,7 +457,7 @@ theorem chop_append_forestLevelsAt_grand (n d : ℕ) (hd : 1 ≤ d)
       simpa only [decide_eq_true_eq] using Tree.mem_forestLevelsAt_lower hx
   rw [hbefore, chop]
   simp only [List.getLast?_append, List.getLast?_singleton, Option.some_or, List.dropLast_concat,
-    if_neg (by omega : d + 1 ≠ 1), parentBlock, Nat.add_sub_cancel, htake]
+    ite_eq_right (by omega : d + 1 ≠ 1), parentBlock, Nat.add_sub_cancel, htake]
   rw [Tree.forestLevelsAt_append, Tree.forestLevelsAt_replicate]
   simp only [Tree.levelsAt_node, List.replicate_succ, List.flatten_cons]
   simp [g, f, List.append_assoc]

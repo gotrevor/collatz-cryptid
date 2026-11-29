@@ -137,7 +137,7 @@ theorem odd_descent (k t w : ℕ) (r : List ℕ) :
         have := Nat.one_le_two_pow (n := k); nlinarith
       have h1 := Step.O (2^k*(3+2*t) - 2) 0 1 (w :: r) (by omega)
       have h2 := ih (2^k*(3+2*t)) (w :: r)
-      have h := Run.cons h1 (by convert h2 using 2 <;> simp <;> omega)
+      have h := Run.cons h1 (by convert h2 using 2; simp; omega)
       convert h using 2
       · rw [pow_succ, mul_comm (2^k) 2, mul_assoc]; omega
       · simp [geometric_snoc]

@@ -44,7 +44,7 @@ theorem stream_zero (xs : List ℕ) : stream (xs ++ [0]) = stream xs := by
 
 theorem R_two (s : ℕ → ℕ) (h : 2 ≤ s 0) :
     R s = fun i ↦ if i = 0 then s 0 - 2 else if i ≤ 2 then 1 + s i else s i := by
-  simp only [R, if_neg (show s 0 ≠ 0 by omega), if_neg (show s 0 ≠ 1 by omega)]
+  simp only [R, ite_eq_right (show s 0 ≠ 0 by omega), ite_eq_right (show s 0 ≠ 1 by omega)]
 
 section
 variable (x : ℕ → ℕ → ℕ) (hx : ∀ n, x (n + 1) = R (x n))
@@ -69,7 +69,7 @@ theorem sim_step {e xs ys} (h : Step e xs ys) (N : ℕ) (hN : x N = stream xs) :
       have hit := iter x hx N n 0 hs
       refine ⟨n+1, by omega, ?_, ?_⟩
       · rw [← Nat.add_assoc, hx, hit n le_rfl]
-        simp only [R, Nat.sub_self, mul_zero, add_zero, if_true, if_false,
+        simp only [R, Nat.sub_self, mul_zero, add_zero, ite_true, ite_false,
           OfNat.ofNat_ne_zero, show ¬ (1 = 0) from by omega, show (1:ℕ) ≤ 2 by omega,
           show (2:ℕ) ≤ 2 by omega]
         funext i; rcases i with _ | i
@@ -77,13 +77,13 @@ theorem sim_step {e xs ys} (h : Step e xs ys) (N : ℕ) (hN : x N = stream xs) :
         · simp [hN, stream]
       · intro i hi
         rw [hit i (by omega)]
-        simp only [Safe, if_true]; omega
+        simp only [Safe, ite_true]; omega
   | O n v w r hnv =>
       have hs : x N 0 = 2*n + 1 := by simp [hN, stream]
       have hit := iter x hx N n 1 hs
       refine ⟨n+1, by omega, ?_, ?_⟩
       · rw [← Nat.add_assoc, hx, hit n le_rfl]
-        simp only [R, Nat.sub_self, mul_zero, zero_add, if_true, if_false,
+        simp only [R, Nat.sub_self, mul_zero, zero_add, ite_true, ite_false,
           show (1:ℕ) ≤ 2 by omega, show ¬ (1 = 0) from by omega]
         funext i; rcases i with _ | _ | _ | _ | i
         · simp [hN, stream]
@@ -93,7 +93,7 @@ theorem sim_step {e xs ys} (h : Step e xs ys) (N : ℕ) (hN : x N = stream xs) :
         · simp [hN, stream]
       · intro i hi
         rw [hit i (by omega)]
-        simp only [Safe, if_true, show (1:ℕ) ≤ 2 by omega]
+        simp only [Safe, ite_true, show (1:ℕ) ≤ 2 by omega]
         simp [hN, stream]; omega
 
 theorem sim_exec {e xs ys} (h : Exec e xs ys) :
