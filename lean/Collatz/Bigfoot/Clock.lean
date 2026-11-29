@@ -67,7 +67,7 @@ theorem step_c (s t : Dyn) (h : step s = some t) :
   obtain ⟨a, b, c⟩ := s
   dsimp only [step] at h
   split_ifs at h <;> (simp only [Option.some.injEq] at h) <;> subst h <;>
-    (try norm_num) <;> omega
+    norm_num <;> omega
 
 /-- After any step from a state with `c ≥ 1`, `b' ≡ c + 1 (mod 2)`. -/
 theorem step_b_parity (s t : Dyn) (hc : 1 ≤ s.c) (h : step s = some t) :
@@ -76,7 +76,7 @@ theorem step_b_parity (s t : Dyn) (hc : 1 ≤ s.c) (h : step s = some t) :
   simp only at hc
   dsimp only [step] at h
   split_ifs at h <;> (simp only [Option.some.injEq] at h) <;> subst h <;>
-    (try norm_num) <;> omega
+    norm_num <;> omega
 
 /-- **Two steps flip the parity of `b`**, from any state. -/
 theorem step_step_parity (s t u : Dyn) (h₁ : step s = some t) (h₂ : step t = some u) :

@@ -95,11 +95,11 @@ lemma H_mod {k : ℕ} (h : H k) : k % 16 = 0 ∧ k ≠ 0 := by
   unfold H at h; rcases vcase k with h' | h' | h' | h' | h' | h' <;> omega
 
 lemma next_two {q : ℕ} (h : ¬ (q % 4 = 2 ∧ ¬H (q + 2) ∧ ¬H (q - 2))) : next q = q + 2 := by
-  simp only [next, if_neg h]
+  simp only [next, ite_eq_right h]
 
 lemma next_four {q : ℕ} (h : q % 4 = 2) (h1 : ¬H (q + 2)) (h2 : ¬H (q - 2)) :
     next q = q + 4 := by
-  simp only [next, if_pos (And.intro h (And.intro h1 h2))]
+  simp only [next, ite_eq_left (And.intro h (And.intro h1 h2))]
 
 /-- The pair step.  If `q = next p` follows `a N = q + 1 = f^[N+1] (p/2)`, then
 `f^[N+2] (q/2)` lands on `next q + 1`: both orbits merge after `j + 1` steps. -/

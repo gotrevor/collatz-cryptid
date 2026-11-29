@@ -62,12 +62,12 @@ theorem V_succ (N x : ℕ) : V (N + 1) x =
 theorem V_succ_even (N m : ℕ) : V (N + 1) (2 * m) = min (V N (3 * m)) (2 + V N (3 * m + 1)) := by
   have h0 : step (2 * m) 0 = 3 * m := by unfold step; omega
   have h2 : step (2 * m) 2 = 3 * m + 1 := by unfold step; omega
-  rw [V_succ, if_pos (by omega), h0, h2]
+  rw [V_succ, ite_eq_left (by omega), h0, h2]
 
 /-- Bellman recurrence on residues, odd half. -/
 theorem V_succ_odd (N m : ℕ) : V (N + 1) (2 * m + 1) = 1 + V N (3 * m + 2) := by
   have h1 : step (2 * m + 1) 1 = 3 * m + 2 := by unfold step; omega
-  rw [V_succ, if_neg (by omega), h1]
+  rw [V_succ, ite_eq_right (by omega), h1]
 
 /-- Faithfulness, lower half: every legal word of length `N` costs at least `V N x`. -/
 theorem V_le_cost : ∀ (w : List ℕ) (x : ℕ), Legal x w → V w.length x ≤ cost w
@@ -297,11 +297,11 @@ theorem Z_succ_even (p : ℕ → ℝ) (N m : ℕ) :
     Z p (N + 1) (2 * m) = p 0 * Z p N (3 * m) + p 2 * Z p N (3 * m + 1) := by
   have h0 : step (2 * m) 0 = 3 * m := by unfold step; omega
   have h2 : step (2 * m) 2 = 3 * m + 1 := by unfold step; omega
-  rw [Z_succ, if_pos (by omega), h0, h2]
+  rw [Z_succ, ite_eq_left (by omega), h0, h2]
 
 theorem Z_succ_odd (p : ℕ → ℝ) (N m : ℕ) : Z p (N + 1) (2 * m + 1) = p 1 * Z p N (3 * m + 2) := by
   have h1 : step (2 * m + 1) 1 = 3 * m + 2 := by unfold step; omega
-  rw [Z_succ, if_neg (by omega), h1]
+  rw [Z_succ, ite_eq_right (by omega), h1]
 
 /-- Total mass: `∑_{r < 2^N} Z p N r = (p₀ + p₁ + p₂)^N`. -/
 theorem sum_Z (p : ℕ → ℝ) (N : ℕ) : ∑ r ∈ range (2 ^ N), Z p N r = (p 0 + p 1 + p 2) ^ N := by

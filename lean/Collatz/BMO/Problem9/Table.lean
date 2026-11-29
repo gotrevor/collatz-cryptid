@@ -247,7 +247,7 @@ theorem even_head_spec (k : ℕ) (q : ℤ) (x : Pair) (hx : Sane k x) (hq : Odd 
 theorem odd_head_spec (k : ℕ) (x : Pair) (s : ℕ) (r : ℤ) (hs : Separated k x s r)
     (he : even_head k x = false) : Odd x.b := by
   have hdk : x.d < k := by have := hs.2.1; omega
-  simp only [even_head, head_constant, if_pos hdk, beq_eq_false_iff_ne] at he
+  simp only [even_head, head_constant, ite_eq_left hdk, beq_eq_false_iff_ne] at he
   exact Int.odd_iff.2 (by omega)
 
 

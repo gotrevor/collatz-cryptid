@@ -244,10 +244,10 @@ theorem realize {L K : ℕ} (hL : 1 ≤ L) (hK : 2 ≤ K) (σ₀ τ : ℕ → Bo
     show τ (x n) = σ (blk L (x n))
     by_cases hlt : x n < 2 * L * K
     · have hb : blk L (x n) < K := (blk_lt_iff (by omega)).mpr hlt
-      simp only [σ, hb, if_true, hτ _ hlt]
+      simp only [σ, hb, ite_true, hτ _ hlt]
     · have hb : ¬ blk L (x n) < K := fun h => hlt ((blk_lt_iff (by omega)).mp h)
       have h : ∃ m, blk L (x m) = blk L (x n) := ⟨n, rfl⟩
-      simp only [σ, hb, if_false, dif_pos h]
+      simp only [σ, hb, ite_false, dite_eq_left h]
       have hspec : blk L (x (Nat.find h)) = blk L (x n) := Nat.find_spec h
       have hle : Nat.find h ≤ n := Nat.find_min' h rfl
       rcases Nat.lt_or_ge (Nat.find h) n with hlt' | hge
@@ -310,7 +310,7 @@ theorem exists_eventually_odd_member {L : ℕ} (hL : 1 ≤ L) (σ₀ : ℕ → B
     have hge : M ≤ (orbit τ s (M + j + i)).1 := le_trans hM' (orbit_fst_mono τ s (by omega))
     have hn : ¬ (orbit τ s (M + j + i)).1 < M := by omega
     rw [← add_assoc, orbit_succ]
-    refine ⟨step_odd_image τ _ ih.1 (by simp only [τ]; rw [if_neg hn]), ?_⟩
+    refine ⟨step_odd_image τ _ ih.1 (by simp only [τ]; rw [ite_eq_right hn]), ?_⟩
     rw [step_snd_odd _ _ ih.1, ih.2]; omega
 
 /-- **Halting members are dense** in `F_L` (product topology on block choices): every member
@@ -399,7 +399,7 @@ theorem nonhalting_member_of_survives {L K : ℕ} (hL : 1 ≤ L) (hK : 2 ≤ K) 
         have hn : ¬ (orbit τ s n).1 < M := by
           have := orbit_fst_mono τ s (show m ≤ n by omega); omega
         rw [orbit_succ]
-        exact alive_step_even_image τ _ (by simp only [τ]; rw [if_neg hn])
+        exact alive_step_even_image τ _ (by simp only [τ]; rw [ite_eq_right hn])
   rintro ⟨n, hodd, hzero⟩
   rw [horb] at hodd hzero
   have := halive n hodd; omega
@@ -516,7 +516,7 @@ theorem evenCount_ceiling_sharp {L K : ℕ} (hL : 1 ≤ L) (hK : 2 ≤ K) :
   have hpre : ∀ m ≤ n₁, orbit floorChoice (8, 0) m = orbit τ (8, 0) m :=
     orbit_congr_prefix fun m hm ho => by
       have h : (orbit floorChoice (8, 0) m).1 < M := lt_of_lt_horizon hm ho
-      simp only [τ, floorChoice]; rw [if_pos h]
+      simp only [τ, floorChoice]; rw [ite_eq_left h]
   have hspec := horizon_spec L K
   rw [hpre n₁ le_rfl] at hspec
   have htail : ∀ i, M ≤ (orbit τ (8, 0) (n₁ + i)).1 ∧ (orbit τ (8, 0) (n₁ + i)).1 % 2 = 1 := by
@@ -527,7 +527,7 @@ theorem evenCount_ceiling_sharp {L K : ℕ} (hL : 1 ≤ L) (hK : 2 ≤ K) :
       have hn : ¬ (orbit τ (8, 0) (n₁ + i)).1 < M := by omega
       rw [← add_assoc, orbit_succ]
       exact ⟨le_trans ih.1 (by have := step_fst_ge τ (orbit τ (8, 0) (n₁ + i)); omega),
-        step_odd_image τ _ ih.2 (by simp only [τ]; rw [if_neg hn])⟩
+        step_odd_image τ _ ih.2 (by simp only [τ]; rw [ite_eq_right hn])⟩
   have hodd : ∀ m, n₁ ≤ m → (orbit τ (8, 0) m).1 % 2 = 1 := fun m hm => by
     have := (htail (m - n₁)).2; rwa [show n₁ + (m - n₁) = m by omega] at this
   have heq : ∀ n, orbit (member L σ) (8, 0) n = orbit τ (8, 0) n := horb
@@ -591,7 +591,7 @@ theorem orbit_floor_fst (n : ℕ) : (orbit floorChoice (8, 0) n).1 = a n := by
   | zero => rfl
   | succ n ih =>
     rw [orbit_succ, a, ← ih]
-    simp only [step, floorChoice, H, Bool.false_eq_true, if_false]
+    simp only [step, floorChoice, H, Bool.false_eq_true, ite_false]
     omega
 
 theorem orbit_floor_snd (n : ℕ) (h : ∀ m < n, ¬ HaltsAt floorChoice (8, 0) m) :

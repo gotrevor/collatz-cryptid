@@ -56,10 +56,10 @@ lemma colMin_mem_orbit (n : ℕ) : colMin n ∈ orbit n :=
 lemma one_le_T (m : ℕ) (h : 1 ≤ m) : 1 ≤ T m := by
   unfold T
   by_cases hev : m % 2 = 0
-  · rw [if_pos hev]
+  · rw [ite_eq_left hev]
     -- m ≥ 1 and even ⇒ m ≥ 2 ⇒ m / 2 ≥ 1
     omega
-  · rw [if_neg hev]
+  · rw [ite_eq_right hev]
     -- m ≥ 1 odd ⇒ 3m + 1 ≥ 4 ≥ 1
     omega
 

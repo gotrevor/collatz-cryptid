@@ -78,7 +78,7 @@ theorem digit_spec {q : ℕ} (hq : 0 < q) (x : ℕ) :
   · rw [hdiv, hdigit]
     by_cases hr : x % q = 0
     · simpa [hr] using Nat.dvd_of_mod_eq_zero hr
-    · simp only [if_neg hr]
+    · simp only [ite_eq_right hr]
       have hdecomp := Nat.div_add_mod x q
       have heq : x + (q - x % q) = q * (x / q + 1) := by
         rw [Nat.mul_add]
@@ -95,7 +95,7 @@ theorem digit_spec {q : ℕ} (hq : 0 < q) (x : ℕ) :
     rw [hdigit]
     by_cases hr : x % q = 0
     · simp [hr]
-    · simp only [if_neg hr]
+    · simp only [ite_eq_right hr]
       by_contra hnot
       have hsumlt : x % q + b < q := by omega
       rw [Nat.mod_eq_of_lt hsumlt] at hdvd
@@ -107,14 +107,14 @@ theorem maxDigit_spec {q : ℕ} (hq : 0 < q) (x : ℕ) :
       ∀ b ≤ q, q ∣ (q + 1) * x + b → b ≤ maxDigit q x := by
   have hs := digit_spec hq x
   by_cases hz : digit q x = 0
-  · simp only [maxDigit, if_pos hz]
+  · simp only [maxDigit, ite_eq_left hz]
     constructor
     · exact le_rfl
     constructor
     · have hd : q ∣ (q + 1) * x := by simpa [hz] using hs.2.1
       exact dvd_add hd (dvd_refl q)
     · exact fun b hb _ ↦ hb
-  · simp only [maxDigit, if_neg hz]
+  · simp only [maxDigit, ite_eq_right hz]
     constructor
     · exact hs.1.le
     constructor
@@ -263,7 +263,7 @@ theorem minWord_eq_maxWord_iff {q : ℕ} (hq : 0 < q) (x : ℕ) :
           exact maxNext_eq_next (hzero k)
     funext k
     have hd : digit q ((next q)^[k] x) ≠ 0 := hzero k
-    rw [minWord, maxWord, horbit k, maxDigit, if_neg hd]
+    rw [minWord, maxWord, horbit k, maxDigit, ite_eq_right hd]
 
 /-! ## Dubickas-Mossinghoff's question -/
 
@@ -813,7 +813,7 @@ theorem next_sub_eq_floorNext_sub {q x : ℕ} (hq : 0 < q) (hx : q - 1 ≤ x) :
       rw [hdigit]
       unfold floorNext
       by_cases hr : y % q = 0
-      · simp only [hr, if_pos, add_zero]
+      · simp only [hr, ite_eq_left, add_zero]
         have hxform : x = (q - 1) + q * (y / q) := by omega
         have hxq : x / q = y / q := by
           rw [hxform, Nat.add_mul_div_left _ _ hq,
@@ -821,7 +821,7 @@ theorem next_sub_eq_floorNext_sub {q x : ℕ} (hq : 0 < q) (hx : q - 1 ≤ x) :
           omega
         rw [hxq]
         rw [Nat.sub_add_comm hx]
-      · rw [if_neg hr]
+      · rw [ite_eq_right hr]
         have hsum : y + (q - y % q) = q * (y / q + 1) := by
           calc
             y + (q - y % q) =

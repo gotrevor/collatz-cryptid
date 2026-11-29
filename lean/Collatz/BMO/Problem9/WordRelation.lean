@@ -105,7 +105,7 @@ theorem intersect_spec (z : Relation) (A Q C : ℤ) (N : ℕ) (S U : ℤ) (hz : 
   have hdiv := divided_constraint _ _ _ _ helim
   have htest : divides (order m aa) bb = true := (divides_spec _ _).2 hB
   unfold intersect; dsimp only
-  rw [if_pos (show divides (order (min N z.n) (Q*z.a - z.q*A)) (z.q*C - Q*z.c) = true
+  rw [ite_eq_left (show divides (order (min N z.n) (Q*z.a - z.q*A)) (z.q*C - Q*z.c) = true
     from htest)]
   split_ifs with hlt hc hsn
   · exact ⟨_, rfl, choose_spec _ _ _ _ _ _ _ _ _ _ hz hQ hnew (order_shift_odd _ _ hlt) hdiv⟩

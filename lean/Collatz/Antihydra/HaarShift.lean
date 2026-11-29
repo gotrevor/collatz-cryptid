@@ -159,11 +159,11 @@ theorem crossShift_eq_shiftKernel (p : ℕ → ℝ) : ∀ N δ, crossShift p N �
       · have h1 : 2 * (u + 1) % 2 = 0 := by omega
         have h2 : 2 * (u + 1) / 2 = u + 1 := by omega
         rw [show 2 * (u + 1) = 2 * u + 2 by ring] at h1 h2 ⊢
-        rw [crossShift_succ_even, shiftKernel, if_neg (by omega), if_neg (by omega), h2, ih, ih,
+        rw [crossShift_succ_even, shiftKernel, ite_eq_right (by omega), ite_eq_right (by omega), h2, ih, ih,
           ih, show 3 * (u + 1) = 3 * u + 3 by ring, show 3 * u + 3 - 1 = 3 * u + 2 by omega,
           show 3 * u + 3 + 1 = 3 * u + 4 by ring]
     · have h2 : (2 * u + 1) / 2 = u := by omega
-      rw [crossShift_succ_odd, shiftKernel, if_pos (by omega), h2, ih, ih]
+      rw [crossShift_succ_odd, shiftKernel, ite_eq_left (by omega), h2, ih, ih]
 
 /-- **The crux as an integer recursion**: the adjacent cross-energy is the shift kernel at `1`. -/
 theorem crossEnergy_eq_shiftKernel (p : ℕ → ℝ) (N : ℕ) :
@@ -293,16 +293,16 @@ theorem kernelOp_parity (p : ℕ → ℝ) :
   · rcases u with _ | u
     · simp [kernelOp, char4, parityChar]; ring
     · have h2 : 2 * (u + 1) / 2 = u + 1 := by omega
-      simp only [kernelOp, char4, parityChar, h2, if_neg (show ¬ 2 * (u + 1) % 2 = 1 by omega),
-        if_neg (show ¬ 2 * (u + 1) = 0 by omega), if_pos (show 2 * (u + 1) % 2 = 0 by omega)]
+      simp only [kernelOp, char4, parityChar, h2, ite_eq_right (show ¬ 2 * (u + 1) % 2 = 1 by omega),
+        ite_eq_right (show ¬ 2 * (u + 1) = 0 by omega), ite_eq_left (show 2 * (u + 1) % 2 = 0 by omega)]
       rw [show 3 * (u + 1) - 1 = 2 * (u + 1) + u by omega,
         show 3 * (u + 1) = 2 * (u + 1) + (u + 1) by ring,
         show 2 * (u + 1) + (u + 1) + 1 = 2 * (u + 2) + u by ring]
       simp only [pow_add, pow_mul, neg_one_sq, one_pow, one_mul, pow_one]
       ring
   · have h2 : (2 * u + 1) / 2 = u := by omega
-    simp only [kernelOp, char4, parityChar, h2, if_pos (show (2 * u + 1) % 2 = 1 by omega),
-      if_neg (show ¬ (2 * u + 1) % 2 = 0 by omega)]
+    simp only [kernelOp, char4, parityChar, h2, ite_eq_left (show (2 * u + 1) % 2 = 1 by omega),
+      ite_eq_right (show ¬ (2 * u + 1) % 2 = 0 by omega)]
     rw [show 3 * u + 1 = 2 * u + u + 1 by ring, show 3 * u + 2 = 2 * (u + 1) + u by ring]
     simp only [pow_add, pow_mul, neg_one_sq, one_pow, one_mul, pow_one]
     ring
@@ -366,7 +366,7 @@ noncomputable def kernelLin (p : ℕ → ℝ) : (ℕ → ℝ) →ₗ[ℝ] (ℕ �
 
 theorem iterate_kernelOp_eq (p : ℕ → ℝ) (n : ℕ) (g : ℕ → ℝ) :
     (kernelOp p)^[n] g = (kernelLin p ^ n) g := by
-  rw [Module.End.pow_apply]; rfl
+  rw [pow_apply_eq_iterate]; rfl
 
 /-- Forward mass of the residue class `r mod 2^k` after `n` steps from `δ = 1`. -/
 noncomputable def forwardMass (p : ℕ → ℝ) (n k r : ℕ) : ℝ :=
@@ -384,7 +384,7 @@ theorem shiftKernel_decomp (p : ℕ → ℝ) (k : ℕ) : shiftKernel p k =
     fun δ => ∑ r ∈ range (2 ^ k), crossShift p k r * (if δ % 2 ^ k = r then 1 else 0) := by
   funext δ
   simp only [mul_ite, mul_one, mul_zero]
-  rw [sum_ite_eq, if_pos (mem_range.2 (Nat.mod_lt _ (by positivity))), ← crossShift_mod,
+  rw [sum_ite_eq, ite_eq_left (mem_range.2 (Nat.mod_lt _ (by positivity))), ← crossShift_mod,
     crossShift_eq_shiftKernel]
 
 /-- **Multiscale identity** `Λ_{n+k} = ∑_{r<2^k} C_k(r) h_n(r)`. -/
@@ -408,7 +408,7 @@ theorem sum_forwardMass (p : ℕ → ℝ) (n k : ℕ) :
   have : (fun _ : ℕ => (1 : ℝ)) =
       ∑ r ∈ range (2 ^ k), (fun δ => if δ % 2 ^ k = r then (1 : ℝ) else 0) := by
     funext δ
-    rw [Finset.sum_apply, sum_ite_eq, if_pos (mem_range.2 (Nat.mod_lt _ (by positivity)))]
+    rw [Finset.sum_apply, sum_ite_eq, ite_eq_left (mem_range.2 (Nat.mod_lt _ (by positivity)))]
   rw [this, map_sum, Finset.sum_apply]
 
 theorem crossShift_nonneg (p : ℕ → ℝ) (hp : ∀ d, 0 ≤ p d) (k δ : ℕ) : 0 ≤ crossShift p k δ := by

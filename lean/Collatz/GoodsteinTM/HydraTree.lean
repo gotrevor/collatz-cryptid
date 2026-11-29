@@ -457,7 +457,7 @@ theorem chop_append_forestLevelsAt_grand (n d : ℕ) (hd : 1 ≤ d)
       simpa only [decide_eq_true_eq] using Tree.mem_forestLevelsAt_lower hx
   rw [hbefore, chop]
   simp only [List.getLast?_append, List.getLast?_singleton, Option.some_or, List.dropLast_concat,
-    if_neg (by omega : d + 1 ≠ 1), parentBlock, Nat.add_sub_cancel, htake]
+    ite_eq_right (by omega : d + 1 ≠ 1), parentBlock, Nat.add_sub_cancel, htake]
   rw [Tree.forestLevelsAt_append, Tree.forestLevelsAt_replicate]
   simp only [Tree.levelsAt_node, List.replicate_succ, List.flatten_cons]
   simp [g, f, List.append_assoc]

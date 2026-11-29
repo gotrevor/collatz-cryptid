@@ -207,10 +207,10 @@ theorem realize (hq : 0 < S.q) {d L : ℕ} (hL : 1 ≤ L) {K : ℤ}
     change τ (x n) = σ (blk S.q L (x n))
     by_cases hlt : x n < N * K
     · have hb := (blk_lt _).mpr hlt
-      simp only [σ, hb, if_true]; exact hτ _ hlt
+      simp only [σ, hb, ite_true]; exact hτ _ hlt
     · have hb : ¬ blk S.q L (x n) < K := fun h => hlt ((blk_lt _).mp h)
       have h : ∃ m, blk S.q L (x m) = blk S.q L (x n) := ⟨n, rfl⟩
-      simp only [σ, hb, if_false, dif_pos h]
+      simp only [σ, hb, ite_false, dite_eq_left h]
       have hspec : blk S.q L (x (Nat.find h)) = blk S.q L (x n) := Nat.find_spec h
       have hle : Nat.find h ≤ n := Nat.find_min' h rfl
       rcases Nat.lt_or_ge (Nat.find h) n with hlt' | hge
@@ -265,11 +265,11 @@ theorem halting_dense_of_drain (hq : 0 < S.q) (hpq : S.q < S.p) {d L : ℕ} (hL 
       if h : Trap x then Classical.choose (htrap x h) else
         if h' : Ent x then Classical.choose (hent x h') else 0
   have τ_lo : ∀ z, z < H → τ z = σ₀ (blk S.q L z) := fun z hz => by
-    simp only [τ]; rw [if_pos hz]
+    simp only [τ]; rw [ite_eq_left hz]
   have τ_hi : ∀ z, H ≤ z → (h : Trap z) → τ z = Classical.choose (htrap z h) := fun z hz h => by
-    simp only [τ]; rw [if_neg (not_lt.mpr hz), dif_pos h]
+    simp only [τ]; rw [ite_eq_right (not_lt.mpr hz), dite_eq_left h]
   have τ_ent : ∀ z, H ≤ z → ¬ Trap z → (h : Ent z) → τ z = Classical.choose (hent z h) :=
-    fun z hz ht h => by simp only [τ]; rw [if_neg (not_lt.mpr hz), dif_neg ht, dif_pos h]
+    fun z hz ht h => by simp only [τ]; rw [ite_eq_right (not_lt.mpr hz), dite_eq_right ht, dite_eq_left h]
   clear_value τ
   obtain ⟨σ, hσ, horb⟩ := S.realize hq hL (K := K') hgap σ₀ τ (fun x hx => τ_lo x hx) s
   refine ⟨σ, fun b hb => hσ b (lt_of_lt_of_le hb (le_max_left _ _)), ?_⟩

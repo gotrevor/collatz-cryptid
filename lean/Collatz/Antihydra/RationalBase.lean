@@ -328,7 +328,7 @@ theorem antihydra_value_eq (k : ℕ) :
   | zero => rfl
   | succ k ih =>
     rw [Foils.orbit_succ]
-    simp only [Foils.step, Foils.floorChoice, Bool.false_eq_true, if_false]
+    simp only [Foils.step, Foils.floorChoice, Bool.false_eq_true, ite_false]
     rw [ih]
     unfold ceilStep
     rw [Function.iterate_succ_apply']

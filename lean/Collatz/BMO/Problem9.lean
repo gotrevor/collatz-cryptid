@@ -49,7 +49,7 @@ theorem step_creates_halt_iff (s t : List ℕ) (h : step s = some t) :
     (coord t 0 = 1 ∧ coord t 1 = 0) ↔
       (coord s 0 = 1 ∧ coord s 1 = 2) := by
   simp only [step] at h
-  split_ifs at h <;> cases h <;> simp_all [coord] <;> omega
+  split_ifs at h <;> cases h <;> simp_all [coord]; omega
 
 example : step [1, 2, 0] = some [1, 0, 1, 1] := by decide
 example : ([1, 2, 0] : List ℕ).sum % 3 = 0 := by decide
@@ -70,7 +70,7 @@ theorem step_sum_mod (s t : List ℕ) (h : step s = some t) :
       cases tail with
       | nil =>
           simp [step, coord] at h
-          split_ifs at h <;> cases h <;> simp_all <;> omega
+          split_ifs at h <;> cases h <;> simp_all; omega
       | cons b tail =>
           cases tail with
           | nil =>

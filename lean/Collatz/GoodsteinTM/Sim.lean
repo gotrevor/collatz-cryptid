@@ -2993,7 +2993,7 @@ theorem chop_eq_of_deep_split (n a : ℕ) (p u : List ℕ)
   rw [chop]
   simp only [List.getLast?_append, List.getLast?_singleton, Option.some_or,
     List.dropLast_concat]
-  rw [if_neg (by omega), parentBlock_eq_of_deep_split a p u hdeep]
+  rw [ite_eq_right (by omega), parentBlock_eq_of_deep_split a p u hdeep]
 
 /-- The complete finite nonblank tape segment at the start of a chop. -/
 def tapeCells (b : ℕ) (t : List ℕ) : List Sy :=
@@ -3323,7 +3323,7 @@ theorem init_write_prefix (cells pref : List Sy)
       have htrans : machine cells (.init pre.length) .blank =
           some (x, .R, .init (pre.length + 1)) := by
         simp only [machine]
-        rw [if_pos hlt, hget]
+        rw [ite_eq_left hlt, hget]
       rw [List.length_append, List.length_singleton, stepN_add, hi]
       simp [stepN, step, Cfg.move, htrans, List.reverse_append,
         show (default : Sy) = Sy.blank from rfl]
@@ -3356,7 +3356,7 @@ theorem init_reaches_bumpBlank (cells : List Sy) (hlen : 2 ≤ cells.length)
   have htrans : machine cells (.init pre.length) .blank =
       some (last, .L, .core .GSTEP_BUMP) := by
     simp only [machine]
-    rw [if_neg hnot, hget]
+    rw [ite_eq_right hnot, hget]
   have hlast :
       Reaches (machine cells)
         ⟨.init pre.length, pre.reverse, .blank, []⟩
