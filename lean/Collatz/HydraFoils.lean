@@ -269,7 +269,8 @@ theorem halting_dense_of_drain (hq : 0 < S.q) (hpq : S.q < S.p) {d L : ℕ} (hL 
   have τ_hi : ∀ z, H ≤ z → (h : Trap z) → τ z = Classical.choose (htrap z h) := fun z hz h => by
     simp only [τ]; rw [ite_eq_right (not_lt.mpr hz), dite_eq_left h]
   have τ_ent : ∀ z, H ≤ z → ¬ Trap z → (h : Ent z) → τ z = Classical.choose (hent z h) :=
-    fun z hz ht h => by simp only [τ]; rw [ite_eq_right (not_lt.mpr hz), dite_eq_right ht, dite_eq_left h]
+    fun z hz ht h => by simp only [τ]; rw [ite_eq_right (not_lt.mpr hz), dite_eq_right ht,
+      dite_eq_left h]
   clear_value τ
   obtain ⟨σ, hσ, horb⟩ := S.realize hq hL (K := K') hgap σ₀ τ (fun x hx => τ_lo x hx) s
   refine ⟨σ, fun b hb => hσ b (lt_of_lt_of_le hb (le_max_left _ _)), ?_⟩

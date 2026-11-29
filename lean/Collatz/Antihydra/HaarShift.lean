@@ -159,7 +159,8 @@ theorem crossShift_eq_shiftKernel (p : ℕ → ℝ) : ∀ N δ, crossShift p N �
       · have h1 : 2 * (u + 1) % 2 = 0 := by omega
         have h2 : 2 * (u + 1) / 2 = u + 1 := by omega
         rw [show 2 * (u + 1) = 2 * u + 2 by ring] at h1 h2 ⊢
-        rw [crossShift_succ_even, shiftKernel, ite_eq_right (by omega), ite_eq_right (by omega), h2, ih, ih,
+        rw [crossShift_succ_even, shiftKernel, ite_eq_right (by omega), ite_eq_right (by omega),
+          h2, ih, ih,
           ih, show 3 * (u + 1) = 3 * u + 3 by ring, show 3 * u + 3 - 1 = 3 * u + 2 by omega,
           show 3 * u + 3 + 1 = 3 * u + 4 by ring]
     · have h2 : (2 * u + 1) / 2 = u := by omega
@@ -293,8 +294,10 @@ theorem kernelOp_parity (p : ℕ → ℝ) :
   · rcases u with _ | u
     · simp [kernelOp, char4, parityChar]; ring
     · have h2 : 2 * (u + 1) / 2 = u + 1 := by omega
-      simp only [kernelOp, char4, parityChar, h2, ite_eq_right (show ¬ 2 * (u + 1) % 2 = 1 by omega),
-        ite_eq_right (show ¬ 2 * (u + 1) = 0 by omega), ite_eq_left (show 2 * (u + 1) % 2 = 0 by omega)]
+      simp only [kernelOp, char4, parityChar, h2,
+        ite_eq_right (show ¬ 2 * (u + 1) % 2 = 1 by omega),
+        ite_eq_right (show ¬ 2 * (u + 1) = 0 by omega),
+        ite_eq_left (show 2 * (u + 1) % 2 = 0 by omega)]
       rw [show 3 * (u + 1) - 1 = 2 * (u + 1) + u by omega,
         show 3 * (u + 1) = 2 * (u + 1) + (u + 1) by ring,
         show 2 * (u + 1) + (u + 1) + 1 = 2 * (u + 2) + u by ring]
