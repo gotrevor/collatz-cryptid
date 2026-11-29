@@ -33,6 +33,7 @@ theorem walk_local (s t : Dyn) (h : step s = some t) :
   split_ifs at h with h0 h1 h2 ha h3 h4 <;> (simp only [Option.some.injEq] at h) <;> subst h <;>
     simp only [walkInc] <;> split_ifs <;> omega
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 /-- A collision certificate: orbit points `n₁, n₂` with the same phase and the same `b mod 3^j`,
 but different `a`. -/
 def collides (j n₁ n₂ : ℕ) : Bool :=
@@ -40,6 +41,7 @@ def collides (j n₁ n₂ : ℕ) : Bool :=
   | some s₁, some s₂ => n₁ % 4 == n₂ % 4 && s₁.b % 3 ^ j == s₂.b % 3 ^ j && s₁.a != s₂.a
   | _, _ => false
 
+attribute [local instance 2000] instBEqOfDecidableEq instLawfulBEq in
 theorem not_local_of_collides (j n₁ n₂ : ℕ) (h : collides j n₁ n₂ = true) :
     ¬ ∃ f : ℕ → ℕ → ℕ, ∀ n s, orbit n = some s → s.a = f (n % 4) (s.b % 3 ^ j) := by
   rintro ⟨f, hf⟩

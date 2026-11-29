@@ -56,7 +56,7 @@ representation. -/
 theorem repRevAux_fuel_eq (n : ℕ) : ∀ f, n ≤ f →
     repRevAux 3 2 f n = repRevAux 3 2 n n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro f hnf
     rcases n with _ | n
     · rcases f with _ | f <;> rfl
@@ -75,7 +75,7 @@ def evalRev32 : List ℕ → ℕ
 theorem evalRev32_repRevAux (n : ℕ) : ∀ f, n ≤ f →
     evalRev32 (repRevAux 3 2 f n) = n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro f hnf
     rcases n with _ | n
     · rcases f with _ | f <;> rfl
@@ -173,7 +173,7 @@ theorem sum_reverse_eq_evalDigits (p q : ℕ) (ds : List ℕ) :
 theorem evalDigits_repRevAux {p q : ℕ} (hqp : q < p) (hq : 0 < q) (n : ℕ) :
     ∀ f, n ≤ f → evalDigits p q (repRevAux p q f n) = (q : ℚ) * n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro f hnf
     rcases n with _ | n
     · rcases f with _ | f

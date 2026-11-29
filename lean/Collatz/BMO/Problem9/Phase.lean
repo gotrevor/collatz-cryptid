@@ -128,6 +128,7 @@ theorem span_zero (K : ℕ) (f : Entry) (D : ℤ) (hf : Built K f)
   obtain rfl : i = 0 := by omega
   exact ⟨f, hf, hd⟩
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 theorem initial_head (l : ℕ) (B : ℤ) (hl : 1 ≤ l) :
     even_head (l+1) ⟨1, 1, B, 0⟩ = (B % 2 == 0) := by
   simp only [even_head, head_constant, if_pos (show 1 < l+1 by omega)]

@@ -55,19 +55,20 @@ local notation "v" => padicValNat 2
 lemma vcase (x : ℕ) : (x = 0 ∧ v x = 0) ∨ (x % 2 = 1 ∧ v x = 0) ∨ (x % 4 = 2 ∧ v x = 1) ∨
     (x % 8 = 4 ∧ v x = 2) ∨ (x % 16 = 8 ∧ v x = 3) ∨ (x % 16 = 0 ∧ x ≠ 0 ∧ 4 ≤ v x) := by
   rcases eq_or_ne x 0 with rfl | hx
-  · simp
-  have h1 := padicValNat_dvd_iff_le (p := 2) (n := 1) hx
-  have h2 := padicValNat_dvd_iff_le (p := 2) (n := 2) hx
-  have h3 := padicValNat_dvd_iff_le (p := 2) (n := 3) hx
-  have h4 := padicValNat_dvd_iff_le (p := 2) (n := 4) hx
-  simp only [Nat.dvd_iff_mod_eq_zero] at h1 h2 h3 h4
+  · simp [Nat.padicValNat_def]
+  have h1 := multiplicity_dvd_iff_le (p := 2) (n := 1) hx
+  have h2 := multiplicity_dvd_iff_le (p := 2) (n := 2) hx
+  have h3 := multiplicity_dvd_iff_le (p := 2) (n := 3) hx
+  have h4 := multiplicity_dvd_iff_le (p := 2) (n := 4) hx
+  simp only [Nat.dvd_iff_mod_eq_zero, ← Nat.padicValNat_def] at h1 h2 h3 h4
   norm_num at h1 h2 h3 h4
   omega
 
 lemma vhalf (x : ℕ) (h : x % 2 = 0) : v (x / 2) + 1 = v x ∨ x = 0 := by
   rcases eq_or_ne x 0 with rfl | hx
   · simp
-  have := padicValNat.div (p := 2) (b := x) (Nat.dvd_of_mod_eq_zero h)
+  have := Nat.multiplicity_div (p := 2) (b := x) (Nat.dvd_of_mod_eq_zero h)
+  simp only [← Nat.padicValNat_def] at this
   rcases vcase x with h' | h' | h' | h' | h' | h' <;> omega
 
 lemma fG (n m : ℕ) (hm : m = n + 1) (h : v m % 2 = 0) : f n = m := by

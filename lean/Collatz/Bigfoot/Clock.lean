@@ -256,6 +256,7 @@ theorem step_shift (s t : Dyn) (A m : ℕ) (hc : 1 ≤ s.c) (h : step s = some t
     (try simp only [Dyn.mk.injEq]) <;>
     first | omega | (refine ⟨?_, ?_, ?_⟩ <;> first | trivial | omega)
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 /-- The concrete block check at residue `2i + 1`, base `a = 2`. -/
 def blockOk (i : ℕ) : Bool :=
   (step4 ⟨2, 2 * i + 1, 2⟩).map (fun t => ((t.a : ℤ), t.b, t.c)) ==
@@ -325,6 +326,7 @@ def legionTable : List (ℤ × ℕ) :=
     (0, 214), (1, 217), (1, 220), (-1, 224), (2, 226), (2, 229), (0, 233),
     (-2, 237), (1, 239), (1, 242), (2, 245), (2, 248), (0, 252), (1, 255)]
 
+attribute [local instance 2000] instBEqOfDecidableEq in
 /-- The concrete check of `legionTable` at residue `r`, base `a = 2`. -/
 def legionOk (r : ℕ) : Bool :=
   (step4 ⟨2, 4 * r + 1, 2⟩).map (fun t => ((t.a : ℤ), t.b, t.c)) ==

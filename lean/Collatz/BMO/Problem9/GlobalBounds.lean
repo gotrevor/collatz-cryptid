@@ -37,7 +37,7 @@ theorem induction_step (k L : ℕ) (hprev : Closure.Earlier k) (hL2 : 2 ≤ L) (
       by_contra h; push Not at h
       have : 2^x ≤ 2^120 := Nat.pow_le_pow_right (by norm_num) (by omega)
       omega
-    have hlow : 2^(x-1) < L := Nat.pow_pred_clog_lt_self (by norm_num) (by omega)
+    have hlow : 2^(x-1) < L := Nat.pow_pred_clog_lt_self 2 (by omega)
     set m := 2^20 + 32*x with hmdef
     set y := CheckTable.log2up m with hydef
     have hmL : m < L := by

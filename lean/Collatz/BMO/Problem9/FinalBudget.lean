@@ -26,7 +26,7 @@ theorem cutoff (k : ℕ) (hk : 65536 < k) :
     by_contra h; push Not at h
     have : 2^x ≤ 2^16 := Nat.pow_le_pow_right (by norm_num) (by omega)
     omega
-  have hlow : 2^(x-1) < k := Nat.pow_pred_clog_lt_self (by norm_num) (by omega)
+  have hlow : 2^(x-1) < k := Nat.pow_pred_clog_lt_self 2 (by omega)
   have hsq := Exponential.final_square x hx
   have hlowZ : ((2^(x-1) : ℕ) : ℤ) < k := by exact_mod_cast hlow
   push_cast at hlowZ

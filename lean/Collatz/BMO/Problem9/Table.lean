@@ -221,6 +221,7 @@ theorem next_right (k : ℕ) (q : ℤ) (x : Pair) (s : ℕ) (r : ℤ) (y : Pair)
   linarith
 
 def head_constant (k : ℕ) (x : Pair) : ℤ := if x.d < k then x.b else x.p + x.b
+attribute [local instance 2000] instBEqOfDecidableEq in
 def even_head (k : ℕ) (x : Pair) : Bool := head_constant k x % 2 == 0
 
 theorem head_parity (k : ℕ) (q : ℤ) (x : Pair) (hx : Sane k x) (hq : Odd q) :
@@ -235,6 +236,7 @@ theorem head_parity (k : ℕ) (q : ℤ) (x : Pair) (hx : Sane k x) (hq : Odd q) 
     refine ⟨x.p*t, ?_⟩
     simp only [left, coefficient, this, Nat.sub_self, pow_zero]; ring
 
+attribute [local instance 2000] instBEqOfDecidableEq instLawfulBEq in
 theorem even_head_spec (k : ℕ) (q : ℤ) (x : Pair) (hx : Sane k x) (hq : Odd q)
     (he : even_head k x = true) : Even (left k q x) := by
   obtain ⟨a, ha⟩ := head_parity k q x hx hq

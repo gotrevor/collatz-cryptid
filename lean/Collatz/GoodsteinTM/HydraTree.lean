@@ -120,7 +120,7 @@ theorem exists_forestLevelsAt (t : List ℕ) (d : ℕ)
     (hchain : t.IsChain fun a b => 1 ≤ b ∧ b ≤ a + 1) :
     ∃ cs, forestLevelsAt cs d = t := by
   induction hlen : t.length using Nat.strong_induction_on generalizing t d with
-  | h len ih =>
+  | ind len ih =>
     cases t with
     | nil => exact ⟨[], by simp⟩
     | cons x s =>
